@@ -61,6 +61,110 @@ erDiagram
     }
 ```
 
+## UML class diagram
+
+JPA entities in `com.equipmentrental.domain`. All associations are unidirectional `@ManyToOne` (lazy, required), so each arrow points from the owning entity to the entity it references.
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Role {
+        -Long id
+        -RoleName name
+    }
+    class User {
+        -Long id
+        -Role role
+        -String fullName
+        -String email
+        -String passwordHash
+    }
+    class Category {
+        -Long id
+        -String name
+        -String description
+    }
+    class Equipment {
+        -Long id
+        -Category category
+        -String name
+        -String description
+        -BigDecimal dailyRate
+        -EquipmentStatus status
+    }
+    class Reservation {
+        -Long id
+        -User user
+        -Equipment equipment
+        -LocalDate startDate
+        -LocalDate endDate
+        -ReservationStatus status
+        -BigDecimal totalCost
+    }
+    class Payment {
+        -Long id
+        -Reservation reservation
+        -BigDecimal amount
+        -Instant paymentDate
+        -PaymentStatus status
+    }
+    class MaintenanceRecord {
+        -Long id
+        -Equipment equipment
+        -String description
+        -LocalDate startDate
+        -LocalDate endDate
+        -MaintenanceStatus status
+    }
+
+    class RoleName {
+        <<enumeration>>
+        ADMIN
+        CUSTOMER
+    }
+    class EquipmentStatus {
+        <<enumeration>>
+        ACTIVE
+        INACTIVE
+        MAINTENANCE
+    }
+    class ReservationStatus {
+        <<enumeration>>
+        PENDING
+        CONFIRMED
+        CANCELLED
+        COMPLETED
+    }
+    class PaymentStatus {
+        <<enumeration>>
+        PENDING
+        PAID
+        FAILED
+        REFUNDED
+    }
+    class MaintenanceStatus {
+        <<enumeration>>
+        SCHEDULED
+        IN_PROGRESS
+        COMPLETED
+        CANCELLED
+    }
+
+    User "0..*" --> "1" Role : role
+    Equipment "0..*" --> "1" Category : category
+    Reservation "0..*" --> "1" User : user
+    Reservation "0..*" --> "1" Equipment : equipment
+    Payment "0..*" --> "1" Reservation : reservation
+    MaintenanceRecord "0..*" --> "1" Equipment : equipment
+
+    Role ..> RoleName
+    Equipment ..> EquipmentStatus
+    Reservation ..> ReservationStatus
+    Payment ..> PaymentStatus
+    MaintenanceRecord ..> MaintenanceStatus
+```
+
 ## Status values
 
 | Entity | Values |

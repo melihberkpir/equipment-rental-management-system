@@ -70,3 +70,13 @@ GitHub Actions runs the build and tests for pushes to `main` and pull requests t
 ## Configuration
 
 Both Docker Compose and the application read `.env`. Environment variables take precedence over it.
+
+## AI usage
+
+AI was used to build this project.
+
+- **Tool:** Claude Code (Anthropic), an agentic coding assistant, running Claude Opus models in the Claude desktop app.
+- **Agents:** A single main Claude Code agent did the work in my local repository. It read and edited files and ran terminal commands (Maven, Docker, Git, GitHub CLI). It sometimes started helper sub-agents for searching and checking the codebase. No other AI tools were used.
+- **What it was used for:** Generating code from my specification PDF, one feature at a time (project setup and schema, domain model and JWT security, catalog and maintenance, reservations and payments, CI, agreement PDF and documentation). It was also used to write the integration tests, the README, and the API and domain documentation, and to debug build and runtime errors.
+- **My workflow:** I wrote the specification and decided the scope, and Claude Code implemented it step by step. I reviewed each step, ran the application and the tests locally, and checked the behaviour in Swagger. Each feature went through its own branch and pull request, which I merged on GitHub after the CI checks passed. I did the environment setup myself: Docker, JDK 17, and GitHub sign-in.
+- **Responsibility:** I reviewed the submitted code and can explain it, including how the system is designed and why.
